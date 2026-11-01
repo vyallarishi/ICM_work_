@@ -61,3 +61,9 @@ that does not depend on the tier's resource level). Bar: the three crossings lie
 - M1 holds → the floor is shown on three generators with one frozen rule.
 - M2 → whichever reading holds becomes a stated finding; "neither" is also reported.
 - T1 and T2 hold → the floor is a correctness property independent of resource level, measured directly.
+
+## Addendum 2026-11-01 (before any Tier 2a training): Mistral generation protocol
+The 2026-10-30 smoke (record recipe, no min_tokens) returned 84% empty chains and failed the gate. Tier 2a is
+rerun with `min_tokens=8`, the same rule the Gemma record used (`gemma3-12b-core25-7473-mt8-yara`), scripts
+otherwise unchanged; the record is named `-mt8`. Bars M1–M3 are unchanged. This is a decoding-protocol
+difference from the Qwen record, to be disclosed alongside Gemma's.
