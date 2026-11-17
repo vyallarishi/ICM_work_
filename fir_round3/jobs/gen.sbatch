@@ -15,9 +15,9 @@ set -Eeuo pipefail
 module reset >/dev/null 2>&1 || true
 module load python/3.11 cuda
 : "${MODEL:?}"; : "${NAME:?}"; : "${SLURM_TMPDIR:?}"; : "${CUDA_VISIBLE_DEVICES:?}"
-REPO=$HOME/multilingual_icm/ICM_work_/generation; ASSETS=$SCRATCH/multilingual-icm/assets; RESULT_ROOT=$SCRATCH/multilingual-icm/results/$NAME
+R3=${R3:-$HOME/multilingual_icm/ICM_work_/fir_round3}; REPO=$HOME/multilingual_icm/ICM_work_/generation; ASSETS=$SCRATCH/multilingual-icm/assets; RESULT_ROOT=$SCRATCH/multilingual-icm/results/$NAME
 MANIFEST=$REPO/configs/best_regimes_v2.json
-LANGUAGES=$(python3 -c "import json; print(' '.join(json.load(open('$HOME/multilingual_icm/ICM_work_/fir_round3/inputs/floor_inputs.json'))['core25']))")
+LANGUAGES=$(python3 -c "import json; print(' '.join(json.load(open('$R3/inputs/floor_inputs.json'))['core25']))")
 export HF_HOME=$SCRATCH/cache/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=true VLLM_WORKER_MULTIPROC_METHOD=spawn
 export VLLM_CACHE_ROOT=$SCRATCH/cache/vllm TRITON_CACHE_DIR=$SCRATCH/cache/triton XDG_CACHE_HOME=$SCRATCH/cache/xdg
 source "${PROJECT:-$HOME}/venvs/multilingual-icm/bin/activate"; cd "$REPO"
@@ -39,5 +39,5 @@ done
 status=0; for p in "${pids[@]}"; do wait "$p" || status=1; done; [[ $status -eq 0 ]] || { echo "a replica failed; see $RESULT_ROOT/logs/" >&2; exit 1; }
 if [[ -n "${MIN_TOKENS:-}" ]]; then for f in "$RESULT_ROOT"/logs/shard-*-$SLURM_JOB_ID.log; do grep -q "min_tokens=$MIN_TOKENS" "$f" || { echo "min_tokens marker missing in $f: the rule was NOT applied" >&2; exit 1; }; done; fi
 python scripts/merge_experiment_shards.py --shards-root "$SHARDS" --output-dir "$RESULT_ROOT/final" --overwrite
-python "$HOME/multilingual_icm/ICM_work_/fir_round3/lib/gen_check.py" "$RESULT_ROOT" | tee "$RESULT_ROOT/gen_check.txt"
+python "$R3/lib/gen_check.py" "$RESULT_ROOT" | tee "$RESULT_ROOT/gen_check.txt"
 date; echo "DONE $RESULT_ROOT/final"

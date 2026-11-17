@@ -15,7 +15,7 @@ module reset >/dev/null 2>&1
 module load python/3.11 cuda
 set -Eeuo pipefail
 : "${STUDENT:?}"; : "${EVAL:?}"; : "${ADAPTERS:?}"; : "${OUT:?}"
-R3=$HOME/multilingual_icm/ICM_work_/fir_round3
+R3=${R3:-$HOME/multilingual_icm/ICM_work_/fir_round3}
 export PYTHONPATH="$HOME/multilingual_icm/ICM_work_${PYTHONPATH:+:$PYTHONPATH}"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_WORKER_MULTIPROC_METHOD=spawn
 export VLLM_CACHE_ROOT=$SCRATCH/cache/vllm TRITON_CACHE_DIR=$SCRATCH/cache/triton XDG_CACHE_HOME=$SCRATCH/cache/xdg

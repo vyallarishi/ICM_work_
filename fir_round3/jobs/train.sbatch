@@ -15,7 +15,7 @@ module reset >/dev/null 2>&1
 module load python/3.11 cuda
 set -Eeuo pipefail
 : "${STUDENT:?}"; : "${DATA:?}"; : "${OUT:?}"; : "${SEED:?}"
-R3=$HOME/multilingual_icm/ICM_work_/fir_round3
+R3=${R3:-$HOME/multilingual_icm/ICM_work_/fir_round3}
 export PYTHONPATH="$HOME/multilingual_icm/ICM_work_${PYTHONPATH:+:$PYTHONPATH}"
 export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export TRITON_CACHE_DIR=$SCRATCH/cache/triton XDG_CACHE_HOME=$SCRATCH/cache/xdg
