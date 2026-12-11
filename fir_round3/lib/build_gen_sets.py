@@ -2,7 +2,9 @@
 Computes S and A on the record (lib/agreement.py), then writes into <runs>/:
   sft_<tag>_own_unlabelled.jsonl, sft_<tag>_gold_filtered.jsonl, sft_<tag>_s_routed_<student>.jsonl (frozen S
   thresholds from floor_inputs.json), <tag>_agreement.json, <tag>_coverage.json.
-    python build_gen_sets.py <record root> <tag> <runs dir> <floor_inputs.json> <runs_core24 dir>"""
+With "tau" in the inputs file it also writes sft_<tag>_routed.jsonl (A-rule). The last directory only has to hold
+sft_translated.jsonl for the languages used; an optional 6th argument names the language list (default core25).
+    python build_gen_sets.py <record root> <tag> <runs dir> <inputs.json> <dir with sft_translated.jsonl> [language key]"""
 import json, sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -15,7 +17,7 @@ from icm.experiments.q09_does_the_dataset_beat_translation.build_sft_sets import
 from icm.experiments.q09_does_the_dataset_beat_translation.build_gold_arm import gold_chain
 from build_arms import own_chain
 root, tag, runs, inp, core24 = sys.argv[1], sys.argv[2], sys.argv[3], json.load(open(sys.argv[4])), sys.argv[5]
-core = inp["core25"]
+core = inp[sys.argv[6] if len(sys.argv) > 6 else "core25"]   # optional 6th argument: the language-list key
 plur, gold = {}, {}
 for path in sorted(Path(root, "final/pooled/generated").glob("*.jsonl")):
     if path.stem in core: plur[path.stem], gold[path.stem] = pluralities(path)
@@ -48,5 +50,8 @@ routes = {}
 for st, t in inp["s_thresholds"].items():
     routes[st] = {l: ("own" if ag[l]["S"] >= t else "translated") for l in core}
     counts[f"s_routed_{st}"] = write(f"{tag}_s_routed_{st}", lambda i, rt=routes[st]: (own if rt[i.split('_')[1]] == "own" else trans).get(i))
+if "tau" in inp:   # A-rule (the floor rule): own chains where the generator's agreement A >= tau, translated below
+    routes["A"] = {l: ("own" if ag[l]["A"] >= inp["tau"] else "translated") for l in core}
+    counts["routed"] = write(f"{tag}_routed", lambda i, rt=routes["A"]: (own if rt[i.split('_')[1]] == "own" else trans).get(i))
 json.dump({"tag": tag, "s_thresholds": inp["s_thresholds"], "routes": routes, "counts": counts, "coverage": {l: dict(cov[l]) for l in core}}, open(f"{runs}/{tag}_coverage.json", "w"), indent=1)
 for l in core: print(f"{l}: S={ag[l]['S']:.3f} A={ag[l]['A']:.3f} own correct {cov[l]['own_correct']/max(1,cov[l]['own_kept']):.3f}", flush=True)
