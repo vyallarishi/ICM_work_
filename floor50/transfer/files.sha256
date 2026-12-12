@@ -1,1 +1,5 @@
-# pending: written after the v2 training files are built on Rorqual (floor50_v2.tar.zst)
+7ce79f946981e2b1c37d1e5699ab7c0a2432ad96507fbdeed59a3152143bab46  sft_translated.jsonl
+e76e7c8e99e8d3c4a8985b9eb92c2307d4f197141fcb88371b3df1721533fa25  sft_own_unlabelled.jsonl
+de323cfed5c40960998545ed3afe7e7663bbca40f98754501e9bd0d58392718b  sft_routed.jsonl
+ae0c2a831e5a55e07861d55ffca5555d1f90e5848e291b579dbe139c2f74541b  sft_longest.jsonl
+78fa8ea751b3e47c55b93fa7e6733d0116e7eede4e403afbecc4c5497209af66  eval_floor50.jsonl
