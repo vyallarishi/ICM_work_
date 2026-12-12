@@ -218,5 +218,6 @@
   "ta": "own_unlabelled",
   "ne": "own_unlabelled",
   "ur": "own_unlabelled"
- }
+ },
+ "chain_filter": true
 }

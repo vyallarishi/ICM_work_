@@ -27,5 +27,5 @@ rsync -a "$SCRATCH/multilingual-icm/assets/models/$STUDENT/" "$SLURM_TMPDIR/mode
 ARGS=""
 for pair in $ADAPTERS; do path="${pair#*=}"; [ -f "$path/adapter_config.json" ] || { echo "missing adapter $path" >&2; exit 1; }; ARGS="$ARGS --adapter $pair"; done
 echo "pre-registration on record: $(sha256sum "$R3/PREREG_round3.md")"; date
-python -u -m icm.experiments.q09_does_the_dataset_beat_translation.evaluate $ARGS --model-dir "$SLURM_TMPDIR/model" --eval "$EVAL" --out "$OUT"
+python -u -m icm.experiments.q09_does_the_dataset_beat_translation.evaluate $ARGS --model-dir "$SLURM_TMPDIR/model" --eval "$EVAL" --out "$OUT" ${MAX_TOKENS:+--max-tokens $MAX_TOKENS}
 date; echo DONE

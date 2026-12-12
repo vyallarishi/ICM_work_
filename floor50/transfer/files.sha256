@@ -1,6 +1,1 @@
-7ce79f946981e2b1c37d1e5699ab7c0a2432ad96507fbdeed59a3152143bab46  runs/sft_translated.jsonl
-0b0d0438f3ebddbf9abcf458aabb7b24dbab12a178b4489ee98fe2c78ec62e09  runs/sft_own_unlabelled.jsonl
-0263ee4128b0cb6798889594124ebeb8fe21816e1d486bedd300f83637603cfa  runs/sft_routed.jsonl
-78fa8ea751b3e47c55b93fa7e6733d0116e7eede4e403afbecc4c5497209af66  runs/eval_floor50.jsonl
-f2015befbf44e9b183197f31948c9f7244042fb54de7d2d7c2ea4d85479934d8  runs/coverage50.json
-df6e2feaf1f429e62960f3c26217f528a74a6a4a0eef8202978182547f90f3d6  build_arms.py
+# pending: written after the v2 training files are built on Rorqual (floor50_v2.tar.zst)

@@ -40,4 +40,5 @@ status=0; for p in "${pids[@]}"; do wait "$p" || status=1; done; [[ $status -eq 
 if [[ -n "${MIN_TOKENS:-}" ]]; then for f in "$RESULT_ROOT"/logs/shard-*-$SLURM_JOB_ID.log; do grep -q "min_tokens=$MIN_TOKENS" "$f" || { echo "min_tokens marker missing in $f: the rule was NOT applied" >&2; exit 1; }; done; fi
 python scripts/merge_experiment_shards.py --shards-root "$SHARDS" --output-dir "$RESULT_ROOT/final" --overwrite
 python "$R3/lib/gen_check.py" "$RESULT_ROOT" | tee "$RESULT_ROOT/gen_check.txt"
+if [[ -n "${STRICT_GATES:-}" ]] && ! grep -q "^GATES: PASS" "$RESULT_ROOT/gen_check.txt"; then echo "generation gates failed (STRICT_GATES): stopping the chain" >&2; exit 1; fi
 date; echo "DONE $RESULT_ROOT/final"
