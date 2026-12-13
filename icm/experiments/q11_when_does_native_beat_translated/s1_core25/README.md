@@ -36,4 +36,5 @@ reportable with the failing case as a limitation; neither → the advantage is n
 | `score.py` | the bars → `hypotheses/HYPOTHESIS_RESULTS.md`, `hypothesis_results.json` (holds τ) |
 
 Evaluation results: `findings/results/core24_<student>_<test set>_<tag>.json`, tag `gold` for the translated
-adapters and `wave2` for the own-chain adapters (`TAG` overrides; the scorers read every tag).
+adapters and `wave2` (Qwen) or `wave2a` (Mistral) for the own-chain adapters. `score.py` reads every tag;
+`s3_gemma_writer/bootstrap_cis.py` and `s6_rule_analysis/boundary_table.py` read these names.

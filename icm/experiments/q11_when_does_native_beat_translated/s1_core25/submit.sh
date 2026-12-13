@@ -3,7 +3,8 @@
 #   build   CPU: the translated arm and the test sets from the dataset (core 24 and all 67), and the two arms made of
 #           the model's own chains (own_unlabelled, gold_filtered) from the Qwen record
 #   train   per student (Qwen, Mistral): translated x 2 seeds on 4 GPUs -> evaluation `gold`;
-#           own_unlabelled x 2 seeds and gold_filtered (Qwen 2 seeds, Mistral seed 1) on 2 GPUs -> evaluation `wave2`.
+#           own_unlabelled x 2 seeds and gold_filtered (Qwen 2 seeds, Mistral seed 1) on 2 GPUs -> evaluation `wave2`
+#           (Mistral: `wave2a`).
 #           Every evaluation scores the core test, MGSM human and the 42 held-out languages in one job.
 #   score   CPU: agreement.py (A, S), arm_text_stats.py, score.py (the H-bars)
 # Dry run by default (sbatch --test-only); SUBMIT=1 submits. STUDENTS and SEEDS ("1 2") restrict the runs.
@@ -32,7 +33,8 @@ train)
         log "train $st $arm s$seed: $i"; d="$d:$i"; ad="$ad ${arm}_s$seed=$AD/adapters_$st/${arm}_s$seed"
       done
     done
-    e=$(evaluate $st "$ad" "$(sets $st ${TAG:-wave2})" "$d" --cpus-per-task=16 --mem=124G --time=24:00:00 --job-name=core24-eval); log "eval $st ${TAG:-wave2}: $e"
+    tag=wave2; [ "$st" = "$M" ] && tag=wave2a   # the file names stages 3 and 6 read (Mistral's evaluation was a re-run)
+    e=$(evaluate $st "$ad" "$(sets $st $tag)" "$d" --cpus-per-task=16 --mem=124G --time=24:00:00 --job-name=core24-eval); log "eval $st $tag: $e"
   done ;;
 score)
   s=$(CMD="python -u -m $P.agreement && python -u -m $P.arm_text_stats && python -u -m $P.score" cpu --mem=24G --time=01:30:00 --job-name=nvs-hyp); log "agreement statistics and H-bars: $s" ;;
